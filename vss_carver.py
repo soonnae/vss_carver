@@ -804,7 +804,7 @@ def write_catalog(catalog_file, list_disk_catalog_entry, list_snapshot_set, cata
         creation_time = epoch_as_filetime + (timegm([now.year, now.month, now.day, now.hour, now.minute, now.second]) * hundreds_of_nanoseconds)
 
     for snapshot_set in list_snapshot_set:
-        guid = uuid.uuid1().bytes
+        guid = uuid.uuid4().bytes
 
         catalog0x02.volume_size = volume_size
         struct.pack_into('%is' % len(guid), catalog0x02.store_guid, 0, guid)
